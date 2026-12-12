@@ -351,6 +351,34 @@ font-style:italic;
 
 }
 
+
+/* ========================= */
+/* ACCESO DIRECTO PAES MATEMÁTICAS */
+/* ========================= */
+
+.btn-matematicas{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(20,15,8,0.62);
+  color:#e1b75e;
+  border:2px solid #d4a64f;
+  padding:15px 42px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:17px;
+  letter-spacing:.3px;
+  transition:all .25s ease;
+}
+
+.btn-matematicas:hover{
+  background:#d4a64f;
+  color:#111;
+  transform:translateY(-2px);
+  box-shadow:0 7px 20px rgba(212,168,79,.28);
+}
+
 /* ========================= */
 /* MODAL BETA */
 /* ========================= */
