@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17365d">
+<title>PAES_MAT_G | Aprender a pensar y resolver</title>
+<style>
+:root{--navy:#17365d;--blue:#2874a6;--bg:#f3f6fa;--ink:#203044;--muted:#657487;--line:#dfe7ef;--green:#18794e;--red:#a52b25;--gold:#a15c00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#17365d,#2874a6);color:#fff;padding:17px 18px}.head,main{max-width:850px;margin:auto}.brand{font-weight:800;letter-spacing:.04em}.tag{font-size:.76rem;opacity:.85;margin-top:3px}
+main{padding:22px 15px 60px}.back{color:var(--blue);text-decoration:none;font-size:.88rem;font-weight:650}.eyebrow{color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
+h1{color:var(--navy);font-size:clamp(1.8rem,6vw,2.5rem);margin:7px 0}.lead{color:var(--muted);line-height:1.55;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #17365d0a}.badge{display:inline-block;background:#e8f2f8;color:#245d80;border-radius:20px;padding:5px 9px;font-size:.72rem;font-weight:750}
+.card h2{color:var(--navy);font-size:1.15rem;margin:10px 0}.problem{background:#f4f8fb;border-radius:12px;padding:14px;line-height:1.55;margin:12px 0}
+.question{font-weight:700;margin:14px 0 8px}.inputrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inputrow input{min-width:0;flex:1;border:1px solid #bac8d6;border-radius:10px;padding:12px;font:inherit;font-size:1rem}
+.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;padding:11px 15px;font:inherit;cursor:pointer}.btn.secondary{background:#edf3f7;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.feedback{padding:12px;border-radius:11px;margin-top:12px;line-height:1.5}.good{background:#eaf6ef;color:#155d3b}.try{background:#fff4e5;color:#834b0b}
+.hint,.panel{background:#fff8e8;border:1px solid #f1dfb9;padding:13px;border-radius:11px;margin-top:12px;line-height:1.5}.panel{background:#f3f7fb;border-color:var(--line)}
+.flow{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.flow h3{color:var(--navy);font-size:1rem;margin:8px 0}.choices{display:grid;gap:8px;margin:10px 0}
+.choice{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;line-height:1.4}.choice input{margin-top:3px}
+.solution{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.step{display:flex;gap:10px;margin:10px 0;line-height:1.5}.num{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#e4eff7;color:var(--navy);font-weight:800;font-size:.8rem}
+.result{background:#eaf6ef;color:var(--green);font-weight:800;padding:12px;border-radius:10px;margin-top:10px}
+.strategy{background:#f4f8fb;border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;line-height:1.5}.strategy b{color:var(--navy)}
+.footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:28px}.hidden{display:none!important}.small{font-size:.86rem;color:var(--muted)}
+textarea{width:100%;padding:11px;border:1px solid #bac8d6;border-radius:10px;font:inherit;resize:vertical}
+@media(min-width:650px){.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">PAES_MAT_G</div><div class="tag">APRENDER · PENSAR · AVANZAR · COMPETENCIA MATEMÁTICA 1</div></div></header>
+<main>
+<a class="back" href="../../index.html">← Volver a Aplicaciones</a>
+<div class="eyebrow">Números · Unidad: Porcentajes</div>
+<h1>Aprendamos a pensar y resolver</h1>
+<p class="lead">Primero intenta resolver. Después conoceremos cómo pensaste y exploraremos otros caminos. No se trata solo de acertar: queremos comprender.</p>
+
+<section class="card" id="e1">
+<span class="badge">Ejercicio 1 · Nivel fácil</span><h2>Calcular un porcentaje</h2>
+<div class="problem">Una familia destina $80.000 a comprar alimentos. Si el 15% de ese presupuesto se utiliza para comprar frutas, ¿cuánto dinero corresponde a las frutas?</div>
+<div class="question">1. ¿Cuál es el resultado?</div>
+<div class="inputrow"><input id="a1" type="text" inputmode="decimal" autocomplete="off" placeholder="Escribe el resultado en pesos" aria-label="Resultado ejercicio 1"><button class="btn" type="button" onclick="check(1)">Comprobar</button></div>
+<div id="f1" aria-live="polite"></div>
+<div id="reason1" class="flow hidden">
+<h3>2. ¿Qué procedimiento utilizaste para llegar a ese resultado?</h3>
+<p class="small">Queremos conocer tu forma de pensar. No hay que elegir el método más elegante: cuéntanos cuál usaste.</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="m1" value="Regla de tres"><span>Organicé los datos y utilicé una regla de tres.</span></label>
+<label class="choice"><input type="radio" name="m1" value="Valor del 1%"><span>Calculé primero cuánto representa el 1%.</span></label>
+<label class="choice"><input type="radio" name="m1" value="Multiplicación decimal"><span>Multipliqué 80.000 por 0,15.</span></label>
+<label class="choice"><input type="radio" name="m1" value="Cálculo mental"><span>Lo resolví mentalmente.</span></label>
+<label class="choice"><input type="radio" name="m1" value="Otro procedimiento"><span>Utilicé otro procedimiento.</span></label>
+</div>
+<button class="btn" type="button" onclick="submitMethod(1)">Continuar</button><div id="mfeedback1" aria-live="polite"></div>
+<div id="other1" class="hidden"><h3>3. ¿Sabías que existen otros caminos para llegar al mismo resultado?</h3><div class="choices">
+<label class="choice"><input type="radio" name="o1" value="Sí"><span>Sí, conocía otros caminos.</span></label>
+<label class="choice"><input type="radio" name="o1" value="No"><span>No, solamente conocía uno.</span></label>
+<label class="choice"><input type="radio" name="o1" value="No estaba seguro"><span>No estaba seguro.</span></label></div>
+<button class="btn" type="button" onclick="showStrategies(1)">Explorar otros caminos</button></div>
+<div id="strategies1" class="hidden"></div>
+</div>
+<div id="support1" class="hidden flow"><h3>Antes de ver la solución, revisemos tu razonamiento</h3><p>¿Qué hiciste primero? ¿Qué operación intentaste realizar y por qué?</p><textarea id="thinking1" rows="3" placeholder="Escribe cómo lo pensaste..."></textarea><button class="btn" type="button" onclick="showSupport(1)">Recibir una pista para continuar</button><div id="supportResult1"></div></div>
+<div class="solution" id="solution1"><strong>Resolución paso a paso · Construyamos el razonamiento</strong>
+<div class="step"><span class="num">1</span><div><b>Comprender qué significa porcentaje.</b><br>Porcentaje significa “de cada 100”. Por eso, 100% representa el total completo: $80.000. Si dividimos ese total en 100 partes iguales, cada parte representa el 1%.</div></div>
+<div class="step"><span class="num">2</span><div><b>Descubrir cuánto representa el 1%.</b><br>Las 100 partes juntas suman $80.000. Para conocer el valor de una sola parte, dividimos el total en 100 partes iguales:<br><b>$80.000 ÷ 100 = $800.</b><br>Por tanto, el 1% equivale a $800.</div></div>
+<div class="step"><span class="num">3</span><div><b>Descubrir cuánto representan 15 partes.</b><br>Ya sabemos que cada 1% vale $800. Para conocer el valor de 15 partes, multiplicamos:<br><b>$800 × 15 = $12.000.</b></div></div>
+<div class="step"><span class="num">4</span><div><b>Interpretar el resultado.</b><br>Los $12.000 corresponden al 15% del presupuesto de $80.000.</div></div><div class="result">Resultado: $12.000.</div></div>
+</section>
+
+<section class="card" id="e2">
+<span class="badge">Ejercicio 2 · Nivel medio</span><h2>Calcular un descuento y el precio final</h2>
+<div class="problem">Una chaqueta tiene un precio de $45.000. Durante una oferta se aplica un descuento del 20%. ¿Cuánto se paga finalmente por la chaqueta?</div>
+<div class="question">1. ¿Cuál es el resultado?</div>
+<div class="inputrow"><input id="a2" type="text" inputmode="decimal" autocomplete="off" placeholder="Escribe el precio final" aria-label="Resultado ejercicio 2"><button class="btn" type="button" onclick="check(2)">Comprobar</button></div>
+<div id="f2" aria-live="polite"></div>
+<div id="reason2" class="flow hidden"><h3>2. ¿Qué procedimiento utilizaste para llegar a ese resultado?</h3>
+<div class="choices">
+<label class="choice"><input type="radio" name="m2" value="Calcular descuento y restarlo"><span>Calculé el 20% y lo resté del precio original.</span></label>
+<label class="choice"><input type="radio" name="m2" value="Calcular el 80%"><span>Pensé que, si descuentan 20%, debo calcular directamente el 80%.</span></label>
+<label class="choice"><input type="radio" name="m2" value="Regla de tres"><span>Utilicé una regla de tres.</span></label>
+<label class="choice"><input type="radio" name="m2" value="Cálculo mental"><span>Lo resolví mentalmente.</span></label>
+<label class="choice"><input type="radio" name="m2" value="Otro procedimiento"><span>Utilicé otro procedimiento.</span></label></div>
+<button class="btn" type="button" onclick="submitMethod(2)">Continuar</button><div id="mfeedback2" aria-live="polite"></div>
+<div id="other2" class="hidden"><h3>3. ¿Sabías que existen otros caminos para llegar al mismo resultado?</h3><div class="choices">
+<label class="choice"><input type="radio" name="o2" value="Sí"><span>Sí, conocía otros caminos.</span></label>
+<label class="choice"><input type="radio" name="o2" value="No"><span>No, solamente conocía uno.</span></label>
+<label class="choice"><input type="radio" name="o2" value="No estaba seguro"><span>No estaba seguro.</span></label></div>
+<button class="btn" type="button" onclick="showStrategies(2)">Explorar otros caminos</button></div>
+<div id="strategies2" class="hidden"></div></div>
+<div id="support2" class="hidden flow"><h3>Antes de ver la solución, revisemos tu razonamiento</h3><p>¿Qué hiciste primero? ¿Cómo interpretaste el descuento?</p><textarea id="thinking2" rows="3" placeholder="Escribe cómo lo pensaste..."></textarea><button class="btn" type="button" onclick="showSupport(2)">Recibir una pista para continuar</button><div id="supportResult2"></div></div>
+<div class="solution" id="solution2"><strong>Resolución paso a paso · Construyamos el razonamiento</strong>
+<div class="step"><span class="num">1</span><div><b>Comprender qué significa el descuento.</b><br>El precio original representa el 100%. Un descuento del 20% significa que quitamos 20 de cada 100 partes del precio. Por tanto, quedan 80 de cada 100 partes por pagar.</div></div>
+<div class="step"><span class="num">2</span><div><b>Descubrir cuánto representa el 1%.</b><br>Si el 100% equivale a $45.000, dividimos el precio en 100 partes iguales:<br><b>$45.000 ÷ 100 = $450.</b><br>Cada 1% representa $450.</div></div>
+<div class="step"><span class="num">3</span><div><b>Calcular cuánto se descuenta.</b><br>El descuento es el 20%, es decir, 20 partes de $450:<br><b>$450 × 20 = $9.000.</b></div></div>
+<div class="step"><span class="num">4</span><div><b>Calcular cuánto queda por pagar.</b><br>Restamos el descuento al precio original:<br><b>$45.000 − $9.000 = $36.000.</b></div></div>
+<div class="step"><span class="num">5</span><div><b>Interpretar.</b><br>Después de descontar $9.000, se pagan $36.000, que corresponden al 80% del precio original.</div></div><div class="result">Resultado: se paga $36.000.</div></div>
+</section>
+<div class="footer">PAES_MAT_G · Primera versión pedagógica · No requiere registro</div>
+</main>
+<script>
+const expected={1:12000,2:36000};
+function parseMoney(raw){
+  const cleaned=String(raw).trim().replace(/\$/g,"").replace(/\s/g,"");
+  if(!cleaned)return NaN;
+  // La respuesta es un monto entero en pesos: acepta 12000, 12.000 o $12.000.
+  const digits=cleaned.replace(/[.]/g,"").replace(/,/g,"");
+  if(!/^\d+$/.test(digits))return NaN;
+  return Number(digits);
+}
+function check(n){
+  const input=document.getElementById('a'+n),fb=document.getElementById('f'+n);
+  const raw=input.value.trim();
+  if(raw===''){fb.innerHTML='<div class="feedback try">Escribe primero tu respuesta.</div>';input.focus();return;}
+  const value=parseMoney(raw);
+  if(!Number.isFinite(value)){fb.innerHTML='<div class="feedback try">Escribe una cantidad en pesos, por ejemplo 12000 o 12.000.</div>';input.focus();return;}
+  if(value===expected[n]){
+    fb.innerHTML='<div class="feedback good"><b>¡Correcto!</b> Encontraste el resultado. Ahora queremos conocer cómo pensaste.</div>';
+    document.getElementById('reason'+n).classList.remove('hidden');
+    document.getElementById('support'+n).classList.add('hidden');
+    document.getElementById('solution'+n).style.display='none';
+  }else{
+    fb.innerHTML='<div class="feedback try"><b>Tu respuesta todavía no coincide.</b> No te mostraremos inmediatamente la solución. Primero queremos saber cómo lo intentaste.</div>';
+    document.getElementById('support'+n).classList.remove('hidden');
+    document.getElementById('reason'+n).classList.add('hidden');
+  }
+}
+function submitMethod(n){
+  const chosen=document.querySelector('input[name="m'+n+'"]:checked'),fb=document.getElementById('mfeedback'+n);
+  if(!chosen){fb.innerHTML='<div class="feedback try">Selecciona la opción que mejor describe cómo lo resolviste.</div>';return;}
+  fb.innerHTML='<div class="feedback good">Gracias. Reconocer tu propio procedimiento es parte del aprendizaje.</div>';
+  document.getElementById('other'+n).classList.remove('hidden');
+}
+function showStrategies(n){
+  const other=document.querySelector('input[name="o'+n+'"]:checked'),box=document.getElementById('strategies'+n);
+  if(!other){box.innerHTML='<div class="feedback try">Selecciona una respuesta para continuar.</div>';box.classList.remove('hidden');return;}
+  box.classList.remove('hidden');
+  if(n===1){
+    box.innerHTML=`
+      <h3>4. Exploremos otros caminos, desde su significado</h3>
+      <div class="strategy"><b>Camino A · Dividir el total en 100 partes y tomar 15</b><br>El 100% son $80.000. Si dividimos el total en 100 partes iguales, cada parte representa el 1%.<br>$80.000 ÷ 100 = $800 por cada 1%.<br>Como buscamos 15 partes: $800 × 15 = <b>$12.000</b>.</div>
+      <div class="strategy"><b>Camino B · Proporcionalidad directa</b><br>100% corresponde a $80.000 y 15% corresponde a X. Como cada porcentaje representa la misma cantidad de partes del total, podemos calcular primero el valor de 1% o plantear: X = (80.000 × 15) ÷ 100 = <b>$12.000</b>.</div>
+      <div class="strategy"><b>Camino C · Porcentaje como decimal</b><br>15% significa 15 de cada 100. Dividir 15 por 100 permite escribir esa parte como 0,15. Multiplicar $80.000 por 0,15 calcula esas quince centésimas: <b>$12.000</b>.</div>
+      <div class="panel"><b>Compara:</b> Los tres caminos encuentran 15 de las 100 partes iguales del total. Cambia la representación, no la relación matemática.</div>`;
+  }else{
+    box.innerHTML=`
+      <h3>4. Exploremos otros caminos, desde su significado</h3>
+      <div class="strategy"><b>Camino A · Calcular lo que se descuenta y restarlo</b><br>El 100% del precio son $45.000. Una de las 100 partes equivale a $45.000 ÷ 100 = $450. El descuento corresponde a 20 partes: $450 × 20 = $9.000. Para saber cuánto se paga, restamos lo descontado: $45.000 − $9.000 = <b>$36.000</b>.</div>
+      <div class="strategy"><b>Camino B · Calcular directamente lo que queda</b><br>El precio completo es el 100%. Si se quita el 20%, quedan 100% − 20% = 80%. Una parte vale $45.000 ÷ 100 = $450. Las 80 partes que se pagan valen $450 × 80 = <b>$36.000</b>.</div>
+      <div class="strategy"><b>Camino C · Proporcionalidad directa</b><br>El 80% del precio representa lo que queda por pagar. Podemos organizar 100% → $45.000 y 80% → X. Entonces X = (45.000 × 80) ÷ 100 = <b>$36.000</b>. Esta operación calcula 80 de las 100 partes del precio.</div>
+      <div class="panel"><b>Compara:</b> Un camino calcula primero lo que se quita y otro calcula lo que queda. Ambos son válidos porque el precio final es el precio original menos el descuento.</div>`;
+  }
+  document.getElementById('solution'+n).style.display='block';
+}
+function showSupport(n){
+  const txt=document.getElementById('thinking'+n).value.trim(),out=document.getElementById('supportResult'+n);
+  if(!txt){out.innerHTML='<div class="feedback try">Escribe brevemente qué intentaste hacer. No importa si no estás seguro.</div>';return;}
+  const hint=n===1?'El total, $80.000, representa el 100%. Si lo dividimos en 100 partes iguales, ¿qué porcentaje representa una sola parte?':'El precio original representa el 100%. Si se descuenta el 20%, ¿qué porcentaje del precio queda por pagar?';
+  out.innerHTML='<div class="hint"><b>Una pista para continuar:</b> '+hint+'</div>';
+  const reveal=document.createElement('button');reveal.className='btn secondary';reveal.style.marginTop='10px';reveal.type='button';reveal.textContent='Ver una resolución explicada';
+  reveal.addEventListener('click',()=>{document.getElementById('solution'+n).style.display='block';});out.appendChild(reveal);
+}
+document.querySelectorAll('.inputrow input').forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check(i+1);}));
+</script>
+</body></html>
